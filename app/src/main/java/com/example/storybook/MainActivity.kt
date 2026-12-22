@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusModifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.storybook.ui.theme.StoryBookTheme
@@ -38,12 +39,23 @@ class MainActivity : ComponentActivity() {
                     Screen(
                         modifier = Modifier.padding(innerPadding)
                     )
-
-
                 }
             }
         }
     }
+}
+
+/**
+ * Приложение-витрина с основными composable компонентами.
+ *
+ * Дата создания: 22-12-2026
+ * Автор создания: Участник №1
+ */
+
+@Preview(showBackground = true)
+@Composable
+fun PRScreen(){
+    Screen(modifier = Modifier)
 }
 
 @Composable
@@ -51,7 +63,8 @@ fun Screen(
     modifier: Modifier
 ){
     Column(
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth().padding(top = 30.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ){
         AppButton(
             "Let's Combat!",
@@ -79,8 +92,6 @@ fun Screen(
                 onCheckedChange = {}
             )
 
-            Spacer(modifier = Modifier.width(4.dp))
-
             AppCheckbox(
                 false,
                 onCheckedChange = {}
@@ -96,11 +107,6 @@ fun Screen(
         Spacer(modifier = modifier.height(10.dp))
 
         AppTimer()
-
-
-
-
-
 
     }
 }

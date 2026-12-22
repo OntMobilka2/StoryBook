@@ -52,5 +52,5 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
-    implementation("com.github.OntMobilka2:UIKit:v1.0.0")
+    implementation("com.github.OntMobilka2:UIKit:v1.0.1")
 }
