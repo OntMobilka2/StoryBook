@@ -5,16 +5,28 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.example.storybook.ui.theme.StoryBookTheme
+import com.example.uikit.R
+import com.example.uikit.components.AppButton
+import com.example.uikit.components.AppCard
+import com.example.uikit.components.AppCheckbox
+import com.example.uikit.components.AppLogOut
+import com.example.uikit.components.AppTimer
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -23,7 +35,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             StoryBookTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-
+                    Screen(
+                        modifier = Modifier.padding(innerPadding)
+                    )
 
 
                 }
@@ -32,4 +46,62 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+@Composable
+fun Screen(
+    modifier: Modifier
+){
+    Column(
+        modifier = Modifier.fillMaxWidth()
+    ){
+        AppButton(
+            "Let's Combat!",
+            onClick = {}
+        )
+
+        Spacer(modifier = modifier.height(10.dp))
+
+        AppCard(
+            "Schedule",
+            "Easily schedule event/games\n" +
+                    "then find like minded players for battle. You up for it?",
+            image = com.example.uikit.R.drawable.image_1,
+            R.drawable.arrow,
+            onClick = {}
+        )
+
+        Spacer(modifier = modifier.height(10.dp))
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ){
+            AppCheckbox(
+                true,
+                onCheckedChange = {}
+            )
+
+            Spacer(modifier = Modifier.width(4.dp))
+
+            AppCheckbox(
+                false,
+                onCheckedChange = {}
+            )
+        }
+
+        Spacer(modifier = modifier.height(10.dp))
+
+        AppLogOut(
+            onClick = {}
+        )
+
+        Spacer(modifier = modifier.height(10.dp))
+
+        AppTimer()
+
+
+
+
+
+
+    }
+}
 
