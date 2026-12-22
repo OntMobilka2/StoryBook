@@ -49,7 +49,7 @@ class MainActivity : ComponentActivity() {
  * Приложение-витрина с основными composable компонентами.
  *
  * Дата создания: 22-12-2026
- * Автор создания: Участник №1
+ * Автор создания: Участник №2
  */
 
 @Preview(showBackground = true)
@@ -107,6 +107,12 @@ fun Screen(
         Spacer(modifier = modifier.height(10.dp))
 
         AppTimer()
+
+        Spacer(modifier = modifier.height(10.dp))
+
+
+
+
 
     }
 }
